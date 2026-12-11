@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-paper text-ink font-sans antialiased; font-size: 17px; }
+  h1, h2, h3 { @apply font-serif; font-variation-settings: 'SOFT' 50, 'WONK' 0; letter-spacing: -0.015em; }
+  ::selection { background: #F0D9CB; }
+  :focus-visible { outline: 2px solid #C0714F; outline-offset: 3px; border-radius: 4px; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-site px-5 md:px-8; }
+  .eyebrow { @apply text-[13px] font-semibold uppercase tracking-[0.14em] text-clay; }
+  .btn { @apply inline-flex items-center gap-2 rounded-full px-5 py-3 text-[15px] font-semibold transition-colors; }
+  .btn-dark { @apply btn bg-teal-deep text-paper hover:bg-ink; }
+  .btn-line { @apply btn border border-ink/25 text-ink hover:border-ink hover:bg-white/50; }
+  .link-u { @apply underline decoration-clay/60 decoration-2 underline-offset-4 hover:decoration-clay; }
+  .rule { @apply border-t border-ink/15; }
+}
+
+/* paper grain, very subtle, so flat colour doesn't feel digital */
+.grain::before {
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
